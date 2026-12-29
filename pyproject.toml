@@ -1,0 +1,22 @@
+[project]
+name = "fleetbench"
+version = "0.1.0"
+description = "搬送ロボットの配車・待機配置を同一条件で比較するベンチマーク"
+requires-python = ">=3.12"
+dependencies = ["numpy", "scipy", "scikit-learn", "joblib", "matplotlib"]
+
+[dependency-groups]
+dev = ["pytest", "rware"]
+
+[tool.uv.sources]
+rware = { path = "third_party/robotic-warehouse", editable = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fleetbench"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
