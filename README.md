@@ -13,11 +13,24 @@
 
 詳細と限界は [docs/REPORT.md](docs/REPORT.md) にあります。
 
+## 3Dで見る（Unity）
+
+**ブラウザで見る: https://nigawa2525.github.io/fleetbench/** （PCのブラウザ向け、読み込みは約7MB）
+
+[![6方式の同時再生](docs/viewer.png)](https://nigawa2525.github.io/fleetbench/)
+
+同じ依頼列を6方式がどう処理するかを並べて再生します。方式ごとに拡大して、視点の回転や拡大縮小もできます。
+再生しているのは評価の先頭の seed をそのまま使った1例で、方式の優劣は上の評価の平均で判断してください。
+
+`unity/FleetBenchViewer` を Unity 6000.7.1f1 で開き、メニューの「FleetBench」からビルドします。
+再生データは `uv run python scripts/export_replay.py` で作り直せます。
+
 ## 比較した方式
 
 | 記号 | 割当 | 空きロボットの待機場所 |
 |---|---|---|
 | A | 古い依頼から順に最寄りのロボット | その場で待つ |
+| A+ | 同上 | 最近の依頼の偏りに比例して配分 |
 | B1 | 移動時間の合計を最小化（ハンガリアン法） | その場で待つ |
 | B2 | 同上 | 最近の依頼の偏りに比例して配分 |
 | B3 | 同上 | 次の依頼への期待到着時間が縮む場所へ移動 |
@@ -44,8 +57,9 @@ uv run python scripts/analyze.py         # 表と図
 
 - `src/fleetbench/` — `layout`（一方通行の倉庫と移動時間表）、`demand`（依頼の発生）、`sim`、`traffic`（移動の競合解決）、`policies`（ルール）、`ml`（教師・特徴量・推論）
 - `third_party/robotic-warehouse/` — OSSの倉庫シミュレータ RWARE の改修版（[変更点](third_party/robotic-warehouse/CHANGES.md)）
+- `unity/FleetBenchViewer/` — 再生ビューア（C#）。日本語フォントは Noto Sans JP（SIL Open Font License）
 - `results/` — 評価の生データ（CSV）、表、図
 
 ## まだないもの
 
-LLMエージェント、Web画面、C#連携、Isaac Sim 等の物理シミュレーションは未実装です。
+LLMエージェント、条件を入力して試せるWeb画面、実行中のシミュレータとC#の双方向通信、Isaac Sim 等の物理シミュレーションは未実装です。

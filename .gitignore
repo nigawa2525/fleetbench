@@ -5,3 +5,12 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 data/*.npz
+
+unity/*/[Ll]ibrary/
+unity/*/[Tt]emp/
+unity/*/[Oo]bj/
+unity/*/[Ll]ogs/
+unity/*/[Uu]ser[Ss]ettings/
+unity/*/Build/
+unity/*/*.csproj
+unity/*/*.sln*
