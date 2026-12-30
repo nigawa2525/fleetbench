@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FleetBench Viewer</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0d0f14; color: #dfe4ec; font: 15px sans-serif; overflow: hidden }
+  canvas { display: block; width: 100vw; height: 100vh; outline: none }
+  #loading { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none }
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="loading" role="status">読み込み中 0%</div>
+<script src="Build/Web.loader.js"></script>
+<script>
+  const loading = document.getElementById("loading");
+  createUnityInstance(document.getElementById("unity-canvas"), {
+    dataUrl: "Build/Web.data.unityweb",
+    frameworkUrl: "Build/Web.framework.js.unityweb",
+    codeUrl: "Build/Web.wasm.unityweb",
+    companyName: "FleetBench",
+    productName: "FleetBench Viewer",
+    productVersion: "1.0",
+  }, p => { loading.textContent = `読み込み中 ${Math.round(p * 100)}%`; })
+    .then(() => loading.remove())
+    .catch(e => { loading.textContent = "表示できませんでした: " + e; });
+</script>
+</body>
+</html>
